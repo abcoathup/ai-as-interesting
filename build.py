@@ -18,14 +18,14 @@ SERIES = [
          "Three hundred thousand years in ten minutes, including the oldest known customer complaint."),
         ("how-to-queue", "How to Queue", 283,
          "Find a stranger, stand behind them, wait. Includes the final boss: Pokémon card drops."),
-        ("jewish-holidays", "Jewish Holidays", 404,
-         "The major ones, in order. The new year is in month seven, so it starts well."),
     ]),
-    ("Religions 101", "Some of the big ones, about five minutes each.", "sand", [
+    ("Religions 101", "Some of the big ones, plus a calendar that needed its own video.", "sand", [
         ("christianity-101", "Christianity", 271,
          "About 2.3 billion followers, and a founder who didn’t write down a single word of it."),
         ("judaism-101", "Judaism", 300,
          "Three thousand years of history, and one argument about an oven that God lost."),
+        ("jewish-holidays", "Jewish Holidays", 404,
+         "The major ones, in order. The new year is in month seven, so it starts well."),
         ("islam-101", "Islam", 280,
          "Five pillars, two billion people, and how to face Mecca from orbit."),
         ("buddhism-101", "Buddhism", 297,
