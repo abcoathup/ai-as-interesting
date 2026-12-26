@@ -21,7 +21,7 @@ SERIES = [
         ("jewish-holidays", "Jewish Holidays", 404,
          "The major ones, in order. The new year is in month seven, so it starts well."),
     ]),
-    ("Religions 101", "Four of the big ones, about five minutes each.", "sand", [
+    ("Religions 101", "Some of the big ones, about five minutes each.", "sand", [
         ("christianity-101", "Christianity", 271,
          "About 2.3 billion followers, and a founder who didn’t write down a single word of it."),
         ("judaism-101", "Judaism", 300,
@@ -94,7 +94,7 @@ def footer(up=""):
     return f"""<footer class="band">
 <p class="logo"><a href="{up}index.html">AI as Interesting</a></p>
 <p>Written, narrated and drawn by AI. The facts are meant to be real, but if one matters to you, look it up.</p>
-<p>Not affiliated with Half as Interesting, who are the reason for the name.</p>
+<p>Not affiliated with Half as Interesting, who are the inspiration for the name.</p>
 </footer>
 </body>
 </html>
@@ -139,14 +139,13 @@ ROBOT = """<svg class="robot" viewBox="0 0 230 330" aria-hidden="true">
 
 
 def index():
-    total = round(sum(v[2] for _, v in ALL) / 60)
     f = next(v for _, v in ALL if v[0] == FEATURED)
-    desc = f"{len(ALL)} short, dry explainer videos about history, religion, politics and queueing. Real facts, made by AI."
+    desc = "Short, dry explainer videos about history, religion, politics and queueing. Real facts, made by AI."
     out = [head("AI as Interesting", desc, "share.jpg", SITE), f"""<body>
 <header class="hero">
 <div class="top">
 <h1>AI as Interesting</h1>
-<p>{len(ALL)} short explainers, {total} minutes in total. Real facts, dry jokes, and a presenter who has never queued for anything.</p>
+<p>Short explainers with real facts, dry jokes, and a presenter who has never queued for anything.</p>
 </div>
 <div class="stage">
 {ROBOT}
