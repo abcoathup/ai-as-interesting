@@ -5,5 +5,5 @@ Short, dry explainer videos, made by AI. Watch them at https://abcoathup.github.
 The site is plain HTML with no dependencies. To add a video:
 
 1. Put the video in `videos/<slug>.mp4` (under 100 MB, GitHub's file limit) and a thumbnail in `thumbs/<slug>.jpg` (960x486).
-2. Add it to the list at the top of `build.py`.
-3. Run `python3 build.py`, then commit and push. GitHub Pages publishes `main`.
+2. Add it to a theme at the top of `build.py`, with any tags. A new theme is one more block in the same list.
+3. Run `python3 build.py` for the pages and `python3 share.py` for the preview images (needs Chrome and Pillow), then commit and push. GitHub Pages publishes `main`.
