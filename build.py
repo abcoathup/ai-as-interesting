@@ -27,23 +27,23 @@ def V(slug, title, secs, desc, *tags):
 
 # The theme with home=True is shown in full on the home page. The others get a page each.
 THEMES = [
-    dict(slug="history", menu="History", title="History", bg="sky", home=True,
+    dict(slug="history", title="History", bg="sky", home=True,
          line="Everything that has ever happened, abridged.", videos=[
         V("history-of-the-world-101", "History of the World", 600,
           "Three hundred thousand years in ten minutes, including the oldest known customer complaint.",
-          "Ancient world", "Revolutions", "Space", "Animals"),
+          "Ancient world", "Revolutions", "Space"),
     ]),
-    dict(slug="religion", menu="Religion", title="Religions 101", bg="sand",
+    dict(slug="religion", title="Religion", bg="sand",
          line="Some of the big ones, plus a calendar that needed its own video.", videos=[
         V("christianity-101", "Christianity", 271,
           "About 2.3 billion followers, and a founder who didn’t write down a single word of it.",
           "Holidays", "Ancient world"),
         V("judaism-101", "Judaism", 300,
           "Three thousand years of history, and one argument about an oven that God lost.",
-          "Judaism", "Ancient world", "Food", "Animals"),
+          "Judaism", "Food", "Animals"),
         V("jewish-holidays", "Jewish Holidays", 404,
           "The major ones, in order. The new year is in month seven, so it starts well.",
-          "Judaism", "Holidays", "Food", "Animals"),
+          "Judaism", "Holidays", "Animals"),
         V("islam-101", "Islam", 280,
           "Five pillars, two billion people, and how to face Mecca from orbit.",
           "Holidays", "Space", "Maths"),
@@ -51,8 +51,8 @@ THEMES = [
           "The big smiling one next to the till isn’t the Buddha. We’ve been waving at the wrong guy.",
           "Philosophy"),
     ]),
-    dict(slug="politics", menu="Politics", title="Ideologies 101", bg="lav",
-         line="What each one says, what supporters like, and what critics don’t.", videos=[
+    dict(slug="politics", title="Politics", bg="lav",
+         line="Ideologies: what each one says, what supporters like, and what critics don’t.", videos=[
         V("capitalism-101", "Capitalism", 244,
           "Nobody told these companies to cooperate. And yet, here you are, in trousers.",
           "Economics"),
@@ -64,7 +64,7 @@ THEMES = [
           "Karl Marx", "Economics"),
         V("communism-101", "Communism", 278,
           "Due to be finished by 1980. Moscow got the Olympics instead.",
-          "Karl Marx", "Economics", "Revolutions", "Space"),
+          "Karl Marx", "Economics", "Revolutions"),
         V("liberalism-101", "Liberalism", 231,
           "Left wing in America, right wing in Australia, and a very tidy website in Europe.",
           "Philosophy", "Britain"),
@@ -78,7 +78,7 @@ THEMES = [
           "It isn’t chaos. They have rotas, reading groups, and so many meetings.",
           "Karl Marx", "Philosophy"),
     ]),
-    dict(slug="everyday-life", menu="Everyday life", title="Everyday life", bg="mint",
+    dict(slug="everyday-life", title="Everyday life", bg="mint",
          line="Things everyone does and nobody was taught.", videos=[
         V("how-to-queue", "How to Queue", 283,
           "Find a stranger, stand behind them, wait. Includes the final boss: Pokémon card drops.",
@@ -155,13 +155,15 @@ def grid(videos, up=""):
 
 def menu(up="", here=""):
     links = "".join(
-        f'<a href="{up}{theme_url(t)}"{" aria-current=page" if t["slug"] == here else ""}>{escape(t["menu"])}</a>'
+        f'<a href="{up}{theme_url(t)}"{" aria-current=page" if t["slug"] == here else ""}>{escape(t["title"])}</a>'
         for t in THEMES)
     return f'<nav aria-label="Themes">{links}</nav>'
 
 
-def bar(up="", here=""):
-    return f'<header class="band bar"><a class="logo" href="{up}index.html">AI as Interesting</a>{menu(up, here)}</header>\n'
+def bar(up="", here="", home=False):
+    name = "" if home else "<span>AI as Interesting</span>"
+    return (f'<div class="bar"><a class="logo" href="{up}index.html" aria-label="AI as Interesting, home">'
+            f'<img src="{up}icon.svg" alt="" width="40" height="40">{name}</a>{menu(up, here)}</div>\n')
 
 
 def tag_band(up=""):
@@ -229,8 +231,7 @@ def index():
     f = next(v for _, v in ALL if v["slug"] == FEATURED)
     desc = "Short, dry explainer videos about history, religion, politics and queueing. Real facts, made by AI."
     out = [head("AI as Interesting", desc, "share.jpg", SITE, "A cartoon robot giving a lecture"), f"""<body>
-<header class="hero">
-{menu()}
+{bar(home=True)}<header class="hero" id="history">
 <div class="top">
 <h1>AI as Interesting</h1>
 <p>Short explainers with real facts, dry jokes, and a presenter who has never queued for anything.</p>
@@ -247,11 +248,13 @@ def index():
 <main>
 """]
     for t in THEMES:
-        if t.get("home"):
-            out.append(f"""<section class="band {t['bg']}" id="{t['slug']}">
+        # the featured video is already at the top of the page
+        rest = [v for v in t["videos"] if v["slug"] != FEATURED]
+        if t.get("home") and rest:
+            out.append(f"""<section class="band {t['bg']}">
 <h2>{escape(t['title'])}</h2>
 <p class="line">{escape(t['line'])}</p>
-{grid(t['videos'])}
+{grid(rest)}
 </section>
 """)
     tiles = "\n".join(f"""<li class="{t['bg']}"><a href="{theme_url(t)}">
@@ -259,7 +262,7 @@ def index():
 <h3>{escape(t['title'])}</h3>
 <p>{escape(', '.join(v['title'] for v in t['videos']))}</p></a></li>""" for t in THEMES if not t.get("home"))
     out.append(f"""<section class="band white">
-<h2>More themes</h2>
+<h2>Pick a theme</h2>
 <ul class="grid themes">
 {tiles}
 </ul>
@@ -288,7 +291,7 @@ def tag(name, videos):
     write(url, head(f"{name} | AI as Interesting", desc, "share.jpg", SITE + url,
                     "A cartoon robot giving a lecture", "../") + f"""<body>
 {bar('../')}<main>
-<section class="band sky">
+<section class="band white">
 <h1>{escape(name)}</h1>
 <p class="line">Every video with this tag.</p>
 {grid(videos, '../')}
@@ -306,13 +309,12 @@ def watch(i):
     write(f"watch/{slug}.html", head(f"{v['title']} | AI as Interesting", v["desc"], f"share/{slug}.jpg",
                                      f"{SITE}watch/{slug}.html", f"{v['title']}, from AI as Interesting", "../") + f"""<body>
 {bar('../', t['slug'])}<main>
-<article class="band theatre">
+<article class="band theatre"><div>
 <video controls playsinline preload="metadata" poster="../thumbs/{slug}.jpg" src="../videos/{slug}.mp4"></video>
-<h1>{escape(v['title'])}</h1>
+<h1>{escape(v['title'])} <small>{clock(v['secs'])}</small></h1>
 <p>{escape(v['desc'])}</p>
 {tags(v['tags'], '../')}
-<p class="meta"><a href="../{theme_url(t)}">{escape(t['title'])}</a>, {clock(v['secs'])}. Captions are part of the picture.</p>
-</article>
+</div></article>
 <section class="band {t['bg']}">
 <h2>Watch next</h2>
 {grid(nxt, '../')}
