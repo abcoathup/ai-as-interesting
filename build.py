@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://abcoathup.github.io/ai-as-interesting/"
 FEATURED = "history-of-the-world-101"
+HAI = '<a href="https://www.youtube.com/@halfasinteresting">Half as Interesting</a>'
 
 
 # The stylesheet's address changes whenever its content does, so a phone
@@ -157,6 +158,7 @@ def menu(up="", here=""):
     links = "".join(
         f'<a href="{up}{theme_url(t)}"{" aria-current=page" if t["slug"] == here else ""}>{escape(t["title"])}</a>'
         for t in THEMES)
+    links += f'<a class="wide" href="{up}about.html"{" aria-current=page" if here == "about" else ""}>About</a>'
     return f'<nav aria-label="Themes">{links}</nav>'
 
 
@@ -178,7 +180,8 @@ def footer(up=""):
     return f"""<footer class="band">
 <p class="logo"><a href="{up}index.html">AI as Interesting</a></p>
 <p>Written, narrated and drawn by AI. The facts are meant to be real, but if one matters to you, look it up.</p>
-<p>Not affiliated with Half as Interesting, who are the inspiration for the name.</p>
+<p>Not affiliated with {HAI}, who are the inspiration for the name.</p>
+<p class="links"><a href="{up}about.html">About this site</a></p>
 </footer>
 </body>
 </html>
@@ -285,6 +288,29 @@ def theme(t):
 """ + footer())
 
 
+def about():
+    write("about.html", head("About | AI as Interesting", "Who makes these videos, how, and whether to believe them.",
+                             "share.jpg", SITE + "about.html", "A cartoon robot giving a lecture") + f"""<body>
+{bar(here='about')}<main>
+<section class="band white about">
+<div class="who">{ROBOT}</div>
+<div class="prose">
+<h1>About</h1>
+<p class="lead">AI as Interesting makes short, dry explainers about big subjects, and also queueing.</p>
+<h2>Who makes them</h2>
+<p>A human picks the topics and asks for changes. Claude, an AI made by Anthropic, does the rest: it writes the scripts and the jokes, then writes the code that draws every scene. The voice is computer-generated, and so is the plinky music. The robot in the pictures is a dramatisation.</p>
+<h2>Are the facts real?</h2>
+<p>They’re meant to be. But AI can be wrong in a very confident voice, and a five-minute video leaves almost everything out. Treat these as a starting point, not a source. If something matters to you, look it up.</p>
+<h2>Religion and politics</h2>
+<p>The aim is to explain what people believe, not to tell you what to believe. The politics videos give supporters and critics a turn each. The jokes stop when the subject is an atrocity.</p>
+<h2>The name</h2>
+<p>It’s a nod to {HAI}, a YouTube channel that has been making short, funny, well-researched videos for years, using people. This site isn’t affiliated with it. If you like this sort of thing, go and watch theirs.</p>
+</div>
+</section>
+{tag_band()}</main>
+""" + footer())
+
+
 def tag(name, videos):
     url = tag_url(name)
     desc = f"Explainers that touch on {name}: " + ", ".join(v["title"] for v in videos) + "."
@@ -330,6 +356,7 @@ if __name__ == "__main__":
     for old in ROOT.glob("tag/*.html"):
         old.unlink()
     index()
+    about()
     for t in THEMES:
         if not t.get("home"):
             theme(t)

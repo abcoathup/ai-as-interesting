@@ -1,8 +1,8 @@
 /* One set of parts, used on every page:
-   --edge  the dark outline on every picture and button
+   --lift  the faint edge and soft shadow on every picture
    --r     the corner on every picture and tile; --rs on buttons and tags
    Each theme owns one background colour (sky, sand, lav, mint). Yellow is the site itself. */
-:root{color-scheme:light;--ink:#1F2430;--red:#E0483E;--yel:#F2B632;--floor:#D9A32B;--r:14px;--rs:11px;--edge:3px solid var(--ink);--gut:max(5vw,18px,calc((100vw - 1240px)/2))}
+:root{color-scheme:light;--ink:#1F2430;--red:#E0483E;--yel:#F2B632;--floor:#D9A32B;--r:14px;--rs:11px;--lift:0 0 0 1px #1f243017,0 5px 16px #1f243024;--gut:max(5vw,18px,calc((100vw - 1240px)/2))}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--ink);font:500 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -36,16 +36,16 @@ nav [aria-current]{background:var(--ink)!important;color:#fff}
 .top p{max-width:35em;margin:14px auto 0;font-weight:700;text-wrap:balance}
 .stage{display:flex;justify-content:center;align-items:flex-end;padding:clamp(22px,3vw,36px) 18px 0;gap:clamp(0px,1vw,14px)}
 .robot{flex:none;width:clamp(84px,17vw,215px);margin-bottom:-26px}
-.screen{display:block;position:relative;flex:0 1 700px;border:clamp(6px,1vw,12px) solid var(--ink);border-radius:var(--r);background:var(--ink)}
+.screen{display:block;position:relative;flex:0 1 700px;border:clamp(4px,.7vw,8px) solid var(--ink);border-radius:var(--r);background:var(--ink)}
 .screen img{width:100%;border-radius:4px}
-.play{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;min-height:48px;background:var(--red);color:#fff;font-weight:700;padding:8px 18px 8px 14px;border:var(--edge);border-radius:var(--rs);line-height:1.2}
+.play{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;min-height:48px;background:var(--red);color:#fff;font-weight:700;padding:8px 18px 8px 14px;border-radius:var(--rs);line-height:1.2}
 .play svg{width:22px;flex:none;fill:currentColor}.play i{font-style:normal}
 .screen:hover .play{background:#C2372E}
 .crowd{width:100%;height:clamp(96px,13vw,190px);margin-top:clamp(20px,2.500vw,34px)}
 
 /* videos and themes */
 .grid{display:grid;gap:36px 26px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.grid img{width:100%;border:var(--edge);border-radius:var(--r)}
+.grid img{width:100%;border-radius:var(--r);box-shadow:var(--lift)}
 .grid h3{margin-top:14px}
 .grid p{margin-top:5px;font-size:16px}
 .grid a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
@@ -56,10 +56,12 @@ nav [aria-current]{background:var(--ink)!important;color:#fff}
 
 /* tags */
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.grid .tags,.theatre .tags{margin-top:13px}
-.tags a{display:flex;align-items:center;min-height:36px;padding:5px 12px;border:2px solid var(--ink);border-radius:var(--rs);background:#fff;color:var(--ink);font-size:15px;font-weight:700;line-height:1.1}
-.tags a:hover{background:var(--ink);color:#fff}
-.yel .tags{gap:10px;margin-top:22px}.yel .tags a{min-height:46px;padding:7px 16px;font-size:17px}
+.grid .tags,.theatre .tags{margin-top:12px}
+.tags a{position:relative;padding:5px 11px;border-radius:9px;background:#fff;font-size:14px;font-weight:700;line-height:18px}
+.tags a::after{content:"";position:absolute;inset:-5px -4px} /* easier to tap than it looks */
+.white .tags a{background:#E9ECF2}
+.tags a:hover,.white .tags a:hover{background:var(--ink);color:#fff}
+.yel .tags{gap:10px;margin-top:20px}.yel .tags a{padding:7px 14px;font-size:16px;line-height:20px}
 
 /* one video */
 .theatre{background:var(--ink);color:#fff;padding-top:clamp(18px,2.500vw,32px)}
@@ -69,11 +71,20 @@ nav [aria-current]{background:var(--ink)!important;color:#fff}
 .theatre small{font-size:18px}
 .theatre p{margin-top:12px;font-size:18px;max-width:38em}
 .theatre .tags{margin-top:18px}
+.theatre .tags a{color:var(--ink)}
 .theatre .tags a:hover{background:var(--yel);color:var(--ink)}
 
 footer{background:var(--ink);color:#C6CDDB}
 footer p{max-width:42em;margin-top:10px;font-size:16px}
+footer a{text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#fff}footer .logo a{text-decoration:none}
+footer .links{margin-top:18px;font-weight:700}
 footer .logo{color:#fff;font-size:22px;margin:0 0 14px}
+
+/* about */
+.about{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(30px,6vw,84px)}
+.about .robot{width:100%;margin:0}
+.prose{max-width:40em}.prose h2{font-size:26px;margin-top:34px}.prose p{margin-top:9px}.prose .lead{font-size:21px;line-height:1.4;font-weight:700;margin-top:14px}
+.prose a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 
 @media(min-width:700px){
 .themes{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -102,6 +113,8 @@ nav a{padding:0 8px}
 .play{left:112px;right:-6px;bottom:-84px;justify-content:center;padding:8px 10px}
 .play svg{width:20px}.play i{display:none}
 .crowd{margin-top:0;height:92px}
+.wide{display:none!important}
+.about{grid-template-columns:minmax(0,1fr);gap:0}.about .who{width:104px;margin-bottom:20px}
 .grid{gap:32px;margin-top:22px}
 .themes{gap:18px}
 .theatre{padding-top:0}
