@@ -12,6 +12,17 @@
 <itunes:explicit>false</itunes:explicit>
 <itunes:type>episodic</itunes:type>
 <item>
+<title>Tides</title>
+<description>Why the sea keeps leaving, what Galileo got wrong, and the best time to go boogie boarding.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/tides-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/tides-101</guid>
+<pubDate>Sun, 27 Dec 2026 09:21:33 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/tides-101.mp4" length="11813599" type="video/mp4"/>
+<itunes:duration>194</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/tides-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
 <title>Time Zones</title>
 <description>Why Bristol’s clock has two minute hands, how Samoa deleted a Friday, and who to blame for daylight saving.</description>
 <link>https://abcoathup.github.io/ai-as-interesting/watch/time-zones-101.html</link>
