@@ -33,6 +33,12 @@ THEMES = [
         V("history-of-the-world-101", "History of the World", 600,
           "Three hundred thousand years in ten minutes, including the oldest known customer complaint.",
           "Ancient world", "Revolutions", "Space"),
+        V("history-of-cricket", "History of Cricket", 635,
+          "Somebody does something ridiculous, everybody is furious, and then there’s a Law. Repeat until tea.",
+          "Australia", "Britain"),
+        V("melbourne-transport-101", "Melbourne Transport", 582,
+          "The world’s largest tram network, an airport with no train, and a bridge that eats trucks.",
+          "Australia"),
     ]),
     dict(slug="religion", title="Religion", bg="sand",
          line="Some of the big ones, plus a calendar that needed its own video.", videos=[
@@ -80,10 +86,16 @@ THEMES = [
           "Karl Marx", "Philosophy"),
     ]),
     dict(slug="everyday-life", title="Everyday life", bg="mint",
-         line="Things everyone does and nobody was taught.", videos=[
+         line="Queues, slang, and who gets to laugh at whom.", videos=[
         V("how-to-queue", "How to Queue", 283,
           "Find a stranger, stand behind them, wait. Includes the final boss: Pokémon card drops.",
           "Britain", "Maths"),
+        V("bogans-101", "Bogans", 325,
+          "An Australian insult that some people wear with pride. There’s a six-metre statue of one, with a fishing rod.",
+          "Australia", "Slang"),
+        V("chavs-101", "Chavs", 341,
+          "Not really about chavs. It’s about a British insult, and the country that got obsessed with it.",
+          "Britain", "Slang"),
     ]),
 ]
 ALL = [(t, v) for t in THEMES for v in t["videos"]]
