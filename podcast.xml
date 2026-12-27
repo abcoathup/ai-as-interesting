@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>AI as Interesting</title>
+<link>https://abcoathup.github.io/ai-as-interesting/</link>
+<atom:link href="https://abcoathup.github.io/ai-as-interesting/podcast.xml" rel="self" type="application/rss+xml"/>
+<language>en</language>
+<description>Short, dry explainer videos about history, religion, politics and everyday life. Real facts, dry jokes. Written, narrated and drawn by AI, so if a fact matters to you, look it up. Not affiliated with Half as Interesting, who are the inspiration for the name.</description>
+<itunes:author>AI as Interesting</itunes:author>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/cover.jpg"/>
+<itunes:category text="Education"/>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+<item>
+<title>History of Cricket</title>
+<description>Somebody does something ridiculous, everybody is furious, and then there’s a Law. Repeat until tea.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/history-of-cricket.html</link>
+<guid isPermaLink="false">ai-as-interesting/history-of-cricket</guid>
+<pubDate>Sun, 27 Dec 2026 01:23:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/history-of-cricket.mp4" length="33434866" type="video/mp4"/>
+<itunes:duration>635</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/history-of-cricket.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Chavs</title>
+<description>Not really about chavs. It’s about a British insult, and the country that got obsessed with it.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/chavs-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/chavs-101</guid>
+<pubDate>Sun, 27 Dec 2026 01:22:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/chavs-101.mp4" length="17699427" type="video/mp4"/>
+<itunes:duration>341</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/chavs-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Bogans</title>
+<description>An Australian insult that some people wear with pride. There’s a six-metre statue of one, with a fishing rod.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/bogans-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/bogans-101</guid>
+<pubDate>Sun, 27 Dec 2026 01:21:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/bogans-101.mp4" length="16764146" type="video/mp4"/>
+<itunes:duration>325</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/bogans-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Melbourne Transport</title>
+<description>The world’s largest tram network, an airport with no train, and a bridge that eats trucks.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/melbourne-transport-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/melbourne-transport-101</guid>
+<pubDate>Sun, 27 Dec 2026 01:20:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/melbourne-transport-101.mp4" length="33099863" type="video/mp4"/>
+<itunes:duration>582</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/melbourne-transport-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>History of the World</title>
+<description>Three hundred thousand years in ten minutes, including the oldest known customer complaint.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/history-of-the-world-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/history-of-the-world-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:14:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/history-of-the-world-101.mp4" length="31584711" type="video/mp4"/>
+<itunes:duration>600</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/history-of-the-world-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Anarchism</title>
+<description>It isn’t chaos. They have rotas, reading groups, and so many meetings.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/anarchism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/anarchism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:13:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/anarchism-101.mp4" length="14420741" type="video/mp4"/>
+<itunes:duration>284</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/anarchism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Fascism</title>
+<description>People use the word for almost anything. It has a real meaning, and it’s worth knowing.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/fascism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/fascism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:12:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/fascism-101.mp4" length="13427757" type="video/mp4"/>
+<itunes:duration>275</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/fascism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Conservatism</title>
+<description>There’s a switch on the wall that does nothing. Do you rip it out?</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/conservatism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/conservatism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:11:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/conservatism-101.mp4" length="9621649" type="video/mp4"/>
+<itunes:duration>241</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/conservatism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Liberalism</title>
+<description>Left wing in America, right wing in Australia, and a very tidy website in Europe.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/liberalism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/liberalism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:10:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/liberalism-101.mp4" length="9965986" type="video/mp4"/>
+<itunes:duration>231</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/liberalism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Socialism</title>
+<description>Ask ten people what it is and you’ll get eleven answers. One of them will be Sweden.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/socialism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/socialism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:09:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/socialism-101.mp4" length="12131456" type="video/mp4"/>
+<itunes:duration>260</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/socialism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Communism</title>
+<description>Due to be finished by 1980. Moscow got the Olympics instead.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/communism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/communism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:08:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/communism-101.mp4" length="12553580" type="video/mp4"/>
+<itunes:duration>278</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/communism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Marxism</title>
+<description>Marx argued against private property. Visiting his grave costs money.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/marxism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/marxism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:07:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/marxism-101.mp4" length="11567119" type="video/mp4"/>
+<itunes:duration>263</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/marxism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Capitalism</title>
+<description>Nobody told these companies to cooperate. And yet, here you are, in trousers.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/capitalism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/capitalism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:06:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/capitalism-101.mp4" length="12122612" type="video/mp4"/>
+<itunes:duration>244</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/capitalism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Buddhism</title>
+<description>The big smiling one next to the till isn’t the Buddha. We’ve been waving at the wrong guy.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/buddhism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/buddhism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:05:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/buddhism-101.mp4" length="15099662" type="video/mp4"/>
+<itunes:duration>297</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/buddhism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Islam</title>
+<description>Five pillars, two billion people, and how to face Mecca from orbit.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/islam-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/islam-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:04:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/islam-101.mp4" length="18673984" type="video/mp4"/>
+<itunes:duration>280</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/islam-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Judaism</title>
+<description>Three thousand years of history, and one argument about an oven that God lost.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/judaism-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/judaism-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:03:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/judaism-101.mp4" length="15222275" type="video/mp4"/>
+<itunes:duration>300</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/judaism-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Christianity</title>
+<description>About 2.3 billion followers, and a founder who didn’t write down a single word of it.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/christianity-101.html</link>
+<guid isPermaLink="false">ai-as-interesting/christianity-101</guid>
+<pubDate>Sat, 26 Dec 2026 22:02:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/christianity-101.mp4" length="11599460" type="video/mp4"/>
+<itunes:duration>271</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/christianity-101.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Jewish Holidays</title>
+<description>The major ones, in order. The new year is in month seven, so it starts well.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/jewish-holidays.html</link>
+<guid isPermaLink="false">ai-as-interesting/jewish-holidays</guid>
+<pubDate>Sat, 26 Dec 2026 22:01:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/jewish-holidays.mp4" length="21665195" type="video/mp4"/>
+<itunes:duration>404</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/jewish-holidays.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>How to Queue</title>
+<description>Find a stranger, stand behind them, wait. Includes the final boss: Pokémon card drops.</description>
+<link>https://abcoathup.github.io/ai-as-interesting/watch/how-to-queue.html</link>
+<guid isPermaLink="false">ai-as-interesting/how-to-queue</guid>
+<pubDate>Sat, 26 Dec 2026 22:00:00 +0000</pubDate>
+<enclosure url="https://abcoathup.github.io/ai-as-interesting/videos/how-to-queue.mp4" length="8066102" type="video/mp4"/>
+<itunes:duration>283</itunes:duration>
+<itunes:image href="https://abcoathup.github.io/ai-as-interesting/podcast/how-to-queue.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>

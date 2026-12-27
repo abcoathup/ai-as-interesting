@@ -5,9 +5,14 @@ To add a video: put it in videos/<slug>.mp4 and a thumbnail in thumbs/<slug>.jpg
 add an entry to a theme, then run: python3 build.py && python3 share.py
 To add a theme: add a block to THEMES. It gets its own page and a link in the menu.
 Tags get a page each as soon as a video uses them.
+podcast.xml, the video podcast, gets every video too. podcast-dates.json remembers
+when each one was published, so commit it with the rest.
 """
 import hashlib
+import json
 import re
+from datetime import datetime, timezone
+from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 
@@ -139,6 +144,7 @@ def head(title, desc, image, url, alt, up=""):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="AI as Interesting, the video podcast" href="{SITE}podcast.xml">
 <link rel="icon" href="{up}icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -317,12 +323,67 @@ def about():
 <p>The aim is to explain what people believe, not to tell you what to believe. The politics videos give supporters and critics a turn each. The jokes stop when the subject is an atrocity.</p>
 <h2>The name</h2>
 <p>It’s a nod to {HAI}, a YouTube channel that has been making short, funny, well-researched videos for years, using people. This site isn’t affiliated with it. If you like this sort of thing, go and watch theirs.</p>
+<h2 id="tv">Watch on a TV</h2>
+<p>Every video is also in a free video podcast, which works in Apple Podcasts, including on Apple TV. On an iPhone, copy the address below. In the Podcasts app, tap Library, then the More button (three dots), then Follow a Show by URL, and paste it in. The show then appears on an Apple TV signed in to the same Apple Account.</p>
+<p class="copy"><code>{SITE}podcast.xml</code><button type="button" id="copy">Copy address</button></p>
 <h2>The code</h2>
 <p>This website and all the video files are <a href="https://github.com/abcoathup/ai-as-interesting">on GitHub</a>.</p>
 </div>
 </section>
 {tag_band()}</main>
+<script>
+document.getElementById("copy").onclick = async e => {{
+  const code = e.target.previousElementSibling;
+  try {{ await navigator.clipboard.writeText(code.textContent); e.target.textContent = "Copied"; }}
+  catch {{ getSelection().selectAllChildren(code); }}
+}};
+</script>
 """ + footer())
+
+
+def podcast():
+    """The video podcast feed. A guid must never change, or the episode shows up twice."""
+    file = ROOT / "podcast-dates.json"
+    dates = json.loads(file.read_text()) if file.exists() else {}
+    for _, v in ALL:
+        dates.setdefault(v["slug"], datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    file.write_text(json.dumps(dates, indent=1) + "\n")
+    when = {k: datetime.fromisoformat(d) for k, d in dates.items()}
+
+    def x(text):  # XML knows only a few named entities, so escape no quotes in text
+        return escape(text, quote=False)
+
+    items = []
+    for t, v in sorted(ALL, key=lambda p: when[p[1]["slug"]], reverse=True):
+        slug, page = v["slug"], f"{SITE}watch/{v['slug']}.html"
+        items.append(f"""<item>
+<title>{x(v['title'])}</title>
+<description>{x(v['desc'])}</description>
+<link>{page}</link>
+<guid isPermaLink="false">ai-as-interesting/{slug}</guid>
+<pubDate>{format_datetime(when[slug])}</pubDate>
+<enclosure url="{SITE}videos/{slug}.mp4" length="{(ROOT / 'videos' / (slug + '.mp4')).stat().st_size}" type="video/mp4"/>
+<itunes:duration>{v['secs']}</itunes:duration>
+<itunes:image href="{SITE}podcast/{slug}.jpg"/>
+<itunes:explicit>false</itunes:explicit>
+</item>""")
+    write("podcast.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>AI as Interesting</title>
+<link>{SITE}</link>
+<atom:link href="{SITE}podcast.xml" rel="self" type="application/rss+xml"/>
+<language>en</language>
+<description>Short, dry explainer videos about history, religion, politics and everyday life. Real facts, dry jokes. Written, narrated and drawn by AI, so if a fact matters to you, look it up. Not affiliated with Half as Interesting, who are the inspiration for the name.</description>
+<itunes:author>AI as Interesting</itunes:author>
+<itunes:image href="{SITE}podcast/cover.jpg"/>
+<itunes:category text="Education"/>
+<itunes:explicit>false</itunes:explicit>
+<itunes:type>episodic</itunes:type>
+{chr(10).join(items)}
+</channel>
+</rss>
+""")
 
 
 def tag(name, videos):
@@ -371,6 +432,7 @@ if __name__ == "__main__":
         old.unlink()
     index()
     about()
+    podcast()
     for t in THEMES:
         if not t.get("home"):
             theme(t)

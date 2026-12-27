@@ -81,6 +81,10 @@ footer .links{margin-top:18px;font-weight:700}
 footer .logo{color:#fff;font-size:22px;margin:0 0 14px}
 
 /* about */
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+code{padding:9px 12px;border-radius:var(--rs);background:#E9ECF2;font:500 15px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{min-height:44px;padding:0 18px;border:0;border-radius:var(--rs);background:var(--red);color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#C2372E}
 .about{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(30px,6vw,84px)}
 .about .robot{width:100%;margin:0}
 .prose{max-width:40em}.prose h2{font-size:26px;margin-top:34px}.prose p{margin-top:9px}.prose .lead{font-size:21px;line-height:1.4;font-weight:700;margin-top:14px}

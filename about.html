@@ -17,11 +17,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A cartoon robot giving a lecture">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="AI as Interesting, the video podcast" href="https://abcoathup.github.io/ai-as-interesting/podcast.xml">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=452d23bd59">
+<link rel="stylesheet" href="style.css?v=cbdc5542bb">
 </head>
 <body>
 <div class="bar"><a class="logo" href="index.html" aria-label="AI as Interesting, home"><img src="icon.svg" alt="" width="40" height="40"><span>AI as Interesting</span></a><nav aria-label="Themes"><a href="index.html#history">History</a><a href="religion.html">Religion</a><a href="politics.html">Politics</a><a href="everyday-life.html">Everyday life</a><a class="wide" href="about.html" aria-current=page>About</a></nav></div>
@@ -52,6 +53,9 @@
 <p>The aim is to explain what people believe, not to tell you what to believe. The politics videos give supporters and critics a turn each. The jokes stop when the subject is an atrocity.</p>
 <h2>The name</h2>
 <p>It’s a nod to <a href="https://www.youtube.com/@halfasinteresting">Half as Interesting</a>, a YouTube channel that has been making short, funny, well-researched videos for years, using people. This site isn’t affiliated with it. If you like this sort of thing, go and watch theirs.</p>
+<h2 id="tv">Watch on a TV</h2>
+<p>Every video is also in a free video podcast, which works in Apple Podcasts, including on Apple TV. On an iPhone, copy the address below. In the Podcasts app, tap Library, then the More button (three dots), then Follow a Show by URL, and paste it in. The show then appears on an Apple TV signed in to the same Apple Account.</p>
+<p class="copy"><code>https://abcoathup.github.io/ai-as-interesting/podcast.xml</code><button type="button" id="copy">Copy address</button></p>
 <h2>The code</h2>
 <p>This website and all the video files are <a href="https://github.com/abcoathup/ai-as-interesting">on GitHub</a>.</p>
 </div>
@@ -61,6 +65,13 @@
 <p class="tags"><a href="tag/ancient-world.html">Ancient world</a><a href="tag/animals.html">Animals</a><a href="tag/australia.html">Australia</a><a href="tag/britain.html">Britain</a><a href="tag/economics.html">Economics</a><a href="tag/food.html">Food</a><a href="tag/holidays.html">Holidays</a><a href="tag/judaism.html">Judaism</a><a href="tag/karl-marx.html">Karl Marx</a><a href="tag/maths.html">Maths</a><a href="tag/philosophy.html">Philosophy</a><a href="tag/revolutions.html">Revolutions</a><a href="tag/slang.html">Slang</a><a href="tag/space.html">Space</a></p>
 </section>
 </main>
+<script>
+document.getElementById("copy").onclick = async e => {
+  const code = e.target.previousElementSibling;
+  try { await navigator.clipboard.writeText(code.textContent); e.target.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(code); }
+};
+</script>
 <footer class="band">
 <p class="logo"><a href="index.html">AI as Interesting</a></p>
 <p>Written, narrated and drawn by AI. The facts are meant to be real, but if one matters to you, look it up.</p>
