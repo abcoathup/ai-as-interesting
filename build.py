@@ -6,6 +6,7 @@ add an entry to a theme, then run: python3 build.py && python3 share.py
 To add a theme: add a block to THEMES. It gets its own page and a link in the menu.
 Tags get a page each as soon as a video uses them.
 """
+import hashlib
 import re
 from html import escape
 from pathlib import Path
@@ -13,6 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://abcoathup.github.io/ai-as-interesting/"
 FEATURED = "history-of-the-world-101"
+
+
+# The stylesheet's address changes whenever its content does, so a phone
+# never shows a new page with an old, cached stylesheet.
+CSS = "style.css?v=" + hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:10]
 
 
 def V(slug, title, secs, desc, *tags):
@@ -124,7 +130,7 @@ def head(title, desc, image, url, alt, up=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&amp;display=swap">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}{CSS}">
 </head>
 """
 
