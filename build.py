@@ -305,6 +305,8 @@ def about():
 <p>The aim is to explain what people believe, not to tell you what to believe. The politics videos give supporters and critics a turn each. The jokes stop when the subject is an atrocity.</p>
 <h2>The name</h2>
 <p>It’s a nod to {HAI}, a YouTube channel that has been making short, funny, well-researched videos for years, using people. This site isn’t affiliated with it. If you like this sort of thing, go and watch theirs.</p>
+<h2>The code</h2>
+<p>This website and all the video files are <a href="https://github.com/abcoathup/ai-as-interesting">on GitHub</a>.</p>
 </div>
 </section>
 {tag_band()}</main>
