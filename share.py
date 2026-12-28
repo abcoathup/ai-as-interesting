@@ -36,7 +36,8 @@ def draw(job):
     square = out.parent.name == "podcast"
     w, h = (1400, 1400) if square else (1200, 630)
     size = min(200, 2080 // len(title))  # as big as fits on one line
-    extra = SQUARE + f"h1{{font-size:{size}px}}" if square else ""
+    fit = min(82, 1640 // len(title))  # leaves room for the site's name on the right
+    extra = SQUARE + f"h1{{font-size:{size}px}}" if square else f"h1{{font-size:{fit}px;top:{34 + (82 - fit) // 2}px}}"
     html = f"""<!DOCTYPE html><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=block">
 <style>{CSS}{extra}</style><h1>{escape(title)}</h1><p>{escape(side)}</p>{ROBOT}
