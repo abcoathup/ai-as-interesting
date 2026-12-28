@@ -58,7 +58,7 @@ THEMES = [
           "Australia"),
     ]),
     dict(slug="religion", title="Religion", bg="sand",
-         line="Some of the big ones, plus a calendar that needed its own video.", videos=[
+         line="The big ones, plus a calendar that needed its own video.", videos=[
         V("christianity-101", "Christianity", 271,
           "About 2.3 billion followers, and a founder who didn’t write down a single word of it.",
           "Holidays", "Ancient world"),
@@ -74,6 +74,18 @@ THEMES = [
         V("buddhism-101", "Buddhism", 297,
           "The big smiling one next to the till isn’t the Buddha. We’ve been waving at the wrong guy.",
           "Philosophy"),
+        V("hinduism-101", "Hinduism", 369,
+          "No founder, no single rule book, and somewhere between one god and 330 million of them.",
+          "Holidays", "Animals", "Ancient world"),
+        V("sikhism-101", "Sikhism", 374,
+          "Ten teachers, one very well looked after book, and free lunch for up to a hundred thousand people a day.",
+          "Food"),
+        V("taoism-101", "Taoism", 359,
+          "The way that can be explained isn’t the way. Here’s six minutes explaining it.",
+          "Philosophy", "Animals", "Ancient world"),
+        V("shinto-101", "Shinto", 358,
+          "Eight million kami, a sun that had to be lured out of a cave, and a blessing for your laptop.",
+          "Animals"),
     ]),
     dict(slug="politics", title="Politics", bg="lav",
          line="Ideologies: what each one says, what supporters like, and what critics don’t.", videos=[
