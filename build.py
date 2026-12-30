@@ -95,6 +95,12 @@ THEMES = [
         V("shinto-101", "Shinto", 358,
           "Eight million kami, a sun that had to be lured out of a cave, and a blessing for your laptop.",
           "Animals"),
+        V("jainism-101", "Jainism", 428,
+          "Hurt nothing, own little, and look at a potato the way a detective would.",
+          "Food", "Animals", "Ancient world"),
+        V("hare-krishna-101", "Hare Krishna", 437,
+          "A man of nearly 70 gets on a cargo ship with seven dollars and an umbrella. Within two years, he’s on stage with the Grateful Dead.",
+          "Food", "Music and film"),
     ]),
     dict(slug="politics", title="Politics", bg="lav",
          line="Ideologies: what each one says, what supporters like, and what critics don’t.", videos=[
