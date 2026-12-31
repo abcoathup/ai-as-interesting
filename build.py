@@ -136,13 +136,16 @@ THEMES = [
           "Karl Marx", "Philosophy"),
     ]),
     dict(slug="everyday-life", title="Everyday life", bg="mint",
-         line="Queues, clocks, tides, slang, and who gets to laugh at whom.", videos=[
+         line="Queues, clocks, libraries, tides, slang, and who gets to laugh at whom.", videos=[
         V("how-to-queue", "How to Queue", 283,
           "Find a stranger, stand behind them, wait. Includes the final boss: Pokémon card drops.",
           "Britain", "Maths"),
         V("time-zones-101", "Time Zones", 620,
           "Why Bristol’s clock has two minute hands, how Samoa deleted a Friday, and who to blame for daylight saving.",
           "Australia", "Britain"),
+        V("dewey-decimal-system-101", "Dewey Decimal System", 575,
+          "A wolf is science, a dog is technology, and the Loch Ness Monster lives next door to the printer.",
+          "Books", "Animals"),
         V("tides-101", "Tides", 194,
           "Why the sea keeps leaving, what Galileo got wrong, and the best time to go boogie boarding.",
           "Australia", "Space"),
